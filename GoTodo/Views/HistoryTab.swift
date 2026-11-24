@@ -47,29 +47,32 @@ struct HistoryTab: View {
                 } else {
                 List {
                     ForEach(HistoryGrouping.byDay(results), id: \.day) { group in
-                        Section {
-                            ForEach(group.items) { item in
-                                HistoryRowView(
-                                    item: item,
-                                    onRestore: { store.restoreToTodo(item.id) },
-                                    onDelete: { store.delete(item.id) },
-                                    onErase: { store.erase(item.id) }
-                                )
-                                .listRowInsets(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
-                                .listRowBackground(Color.clear)
-                                .listRowSeparator(.hidden)
-                            }
-                        } header: {
-                            Text(HistoryGrouping.dayLabel(group.day))
-                                .font(.system(size: 11, weight: .semibold))
-                                .foregroundStyle(.secondary)
-                                .textCase(nil)
+                        // Day heading as an ordinary row, not a Section
+                        // header: plain-list headers stay pinned and, with no
+                        // background, overlap the next heading while scrolling.
+                        Text(HistoryGrouping.dayLabel(group.day))
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(.secondary)
+                            .padding(.top, 6)
+                            .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
+                            .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
+                            .accessibilityAddTraits(.isHeader)
+                        ForEach(group.items) { item in
+                            HistoryRowView(
+                                item: item,
+                                onRestore: { store.restoreToTodo(item.id) },
+                                onDelete: { store.delete(item.id) },
+                                onErase: { store.erase(item.id) }
+                            )
+                            .listRowInsets(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
+                            .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
                         }
                     }
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
-                .listSectionSeparator(.hidden)
                 }
             }
             // Fixed, so typing a search doesn't make the popover jump.
@@ -174,7 +177,7 @@ struct HistoryRowView: View {
                 }
                 Text(eventLine)
                     .font(.caption)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .help(lifecycle)

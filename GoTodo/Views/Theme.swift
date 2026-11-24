@@ -35,6 +35,11 @@ enum Theme {
     /// Strength of the faint red backing shown behind them on hover.
     static let dangerFillOpacity = 0.12
 
+    /// Opacity of the window-colour layer behind the popover's content.
+    /// The glass alone takes on the colour of whatever is behind it (mid-grey
+    /// over dark apps), which made text faint. 0 = pure glass; 1 = opaque.
+    static let popoverBackingOpacity = 0.55
+
     /// How long the pointer must rest before a tooltip (e.g. a full task
     /// title) appears. AppKit's default is about 1500.
     static let tooltipDelayMilliseconds = 350

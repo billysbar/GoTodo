@@ -89,6 +89,9 @@ struct PopoverView: View {
             bottomBar
         }
         .frame(width: Self.width)
+        // Steady contrast regardless of what's behind the glass (adapts to
+        // light/dark mode via the window background colour).
+        .background(Color(nsColor: .windowBackgroundColor).opacity(Theme.popoverBackingOpacity))
         // Native menu typography: system font at menu size, and soft
         // dark-grey text (like menu items on glass) rather than pure black.
         // `.secondary`/`.tertiary` derive from this, so the hierarchy holds.
