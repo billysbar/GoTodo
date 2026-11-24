@@ -70,8 +70,21 @@ Change a value and rebuild.
 ## Data and privacy
 
 - Tasks are stored locally in `~/Library/Application Support/GoTodo/todos.json`. Nothing leaves your Mac: there's no network access, sync or analytics.
+- Debug builds (run from Xcode) use `todos-debug.json` in the same folder, so a development build can't touch your real list.
 - Writes are atomic. If the file is ever corrupt, it's moved aside as `todos.corrupt-<timestamp>.json` and GoTodo starts empty rather than overwriting it. If the file exists but can't be read, GoTodo won't save at all until that's fixed.
 - **Deleted is not erased.** Deleted tasks stay in the file until you Erase them or Empty Deleted. Even after erasing, older copies can survive in Time Machine or other backups. Avoid putting secrets in tasks or notes.
+
+### Start fresh
+
+To wipe everything (open, done and deleted tasks), quit GoTodo first so it can't write the list back, then delete the file and relaunch:
+
+```sh
+osascript -e 'quit app id "dev.gotodo.GoTodo"'
+rm ~/Library/Application\ Support/GoTodo/todos.json
+open /Applications/GoTodo.app
+```
+
+GoTodo starts with an empty list when the file is missing. If `open` fails with error -600, GoTodo was still quitting; wait a second and run it again. To keep a copy, move the file somewhere else instead of deleting it.
 
 ## Sharing with others
 
