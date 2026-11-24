@@ -4,6 +4,19 @@ A small, fast to-do list that lives in the macOS menu bar. Click the checklist i
 
 GoTodo is a native SwiftUI app. It was built as a stable, minimal alternative to heavier menu bar to-do apps.
 
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/todo.png" width="260" alt="Todo tab: add field, open tasks with note previews, hover actions"></td>
+    <td align="center"><img src="docs/screenshots/history.png" width="260" alt="History tab: search, All/Done/Deleted filter, tasks grouped by day"></td>
+    <td align="center"><img src="docs/screenshots/settings.png" width="260" alt="Settings tab: statistics, clear actions, launch at login"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Todo</b></td>
+    <td align="center"><b>History</b></td>
+    <td align="center"><b>Settings</b></td>
+  </tr>
+</table>
+
 ## Features
 
 - **Todo:** add a task with Enter or **+**. Tick it off, double-click to rename, drag to reorder.
