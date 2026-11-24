@@ -19,7 +19,7 @@ GoTodo is a native SwiftUI app. It was built as a stable, minimal alternative to
 
 ## Features
 
-- **Todo:** add a task with Enter or **+**. Tick it off, double-click to rename, drag to reorder.
+- **Todo:** add a task with Enter or **+**. Tick it off, double-click to rename, and drag any row to reorder (the ≡ grip that appears at the left of a row on hover is the hint).
 - **Notes:** add a free-form note to any task with 💬. The first line shows under the title. In the editor, ⌘↩ saves and Esc cancels.
 - **History:** search finished and deleted tasks (titles and notes), filter by All / Done / Deleted, grouped by day. Hover a row to see when it was added, completed and deleted. ↶ moves a task back to Todo.
 - **Safe deletes:** deleting or clearing moves tasks to History → Deleted. For a few seconds afterwards, the bottom bar offers **Undo** (also ⌘Z).

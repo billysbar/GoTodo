@@ -65,5 +65,11 @@ mv "$STAGED" "$DEST"
 
 version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$DEST/Contents/Info.plist")"
 step "Launching GoTodo $version"
-open "$DEST"
+# Launch Services can briefly refuse (error -600) right after the old
+# copy quits; retry for a few seconds.
+for attempt in {1..10}; do
+  open "$DEST" 2>/dev/null && break
+  [[ $attempt -eq 10 ]] && die "installed, but couldn't launch; open $DEST manually."
+  sleep 0.5
+done
 echo "Installed $DEST ($version). Look for the checklist icon in the menu bar."

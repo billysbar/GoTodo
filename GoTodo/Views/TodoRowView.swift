@@ -74,7 +74,10 @@ struct TodoRowView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, 1)
 
-            if !isEditingTitle && !isEditingNote {
+            // Trailing actions take space only while visible: on hover (💬 +
+            // 🗑), or just 💬 when the task has a note. Otherwise the title
+            // gets the full width. On hover only the truncation point moves.
+            if !isEditingTitle && !isEditingNote && (showActions || hasNote) {
                 Button(action: onBeginNoteEdit) {
                     Image(systemName: hasNote ? "text.bubble.fill" : "text.bubble")
                         .font(.system(size: 14))
@@ -84,9 +87,8 @@ struct TodoRowView: View {
                 .help(hasNote ? "Edit note" : "Add note")
                 .accessibilityLabel(hasNote ? "Edit note" : "Add note")
                 .padding(.top, 2)
-                // Hidden (not removed) so the layout doesn't shift on hover.
-                .opacity(showActions || hasNote ? 1 : 0)
-                .allowsHitTesting(showActions || hasNote)
+            }
+            if !isEditingTitle && !isEditingNote && showActions {
 
                 // Neutral like the note button; red only on hover. Delete is
                 // recoverable (History → Deleted), so it shouldn't shout.
@@ -100,13 +102,29 @@ struct TodoRowView: View {
                 .help("Delete (moves to History → Deleted)")
                 .accessibilityLabel("Delete “\(item.title)”")
                 .padding(.top, 2)
-                .opacity(showActions ? 1 : 0)
-                .allowsHitTesting(showActions)
             }
         }
         // Menu-style row: padded, with a soft highlight under the mouse.
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
+        // Drag affordance, drawn in the row's left padding so it takes no
+        // layout space. The whole row is draggable (List .onMove); the grip
+        // just makes that discoverable. Its tooltip is the only place the
+        // hint appears, so it never mixes with the title's full-title tooltip.
+        .overlay(alignment: .leading) {
+            Image(systemName: "line.3.horizontal")
+                .font(.system(size: 8, weight: .semibold))
+                .foregroundStyle(.tertiary)
+                .frame(width: 8, height: 22)
+                .contentShape(Rectangle())
+                .pointerStyle(.grabIdle)
+                .help("Drag to reorder · double-click a title to rename")
+                .accessibilityHidden(true)  // reorder is a pointer gesture
+                .opacity(showActions && !isEditingTitle && !isEditingNote ? 1 : 0)
+                .allowsHitTesting(showActions)
+                .padding(.top, 3)
+                .frame(maxHeight: .infinity, alignment: .top)
+        }
         .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(rowHovered ? 0.07 : 0)))
         .contentShape(Rectangle())
         .onHover { rowHovered = $0 }
