@@ -6,14 +6,12 @@ GoTodo is a native SwiftUI app. It was built as a stable, minimal alternative to
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/todo.png" width="260" alt="Todo tab: add field, open tasks with note previews, hover actions"></td>
-    <td align="center"><img src="docs/screenshots/history.png" width="260" alt="History tab: search, All/Done/Deleted filter, tasks grouped by day"></td>
-    <td align="center"><img src="docs/screenshots/settings.png" width="260" alt="Settings tab: statistics, clear actions, launch at login"></td>
+    <td align="center"><img src="docs/screenshots/todo.png" width="300" alt="Todo tab: open tasks with note previews; hovering a truncated title shows it in full"><br><b>Todo</b> · full title on hover</td>
+    <td align="center"><img src="docs/screenshots/todo-reorder.png" width="300" alt="Todo tab: hover grip with the hint Drag to reorder, double-click a title to rename"><br><b>Todo</b> · drag to reorder</td>
   </tr>
   <tr>
-    <td align="center"><b>Todo</b></td>
-    <td align="center"><b>History</b></td>
-    <td align="center"><b>Settings</b></td>
+    <td align="center"><img src="docs/screenshots/history.png" width="300" alt="History tab: search, All/Done/Deleted filter, grouped by day; hovering a task shows when it was added and done"><br><b>History</b> · timeline on hover</td>
+    <td align="center"><img src="docs/screenshots/settings.png" width="300" alt="Settings tab: statistics, clear actions, launch at login"><br><b>Settings</b></td>
   </tr>
 </table>
 
