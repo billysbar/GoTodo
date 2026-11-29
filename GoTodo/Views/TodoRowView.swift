@@ -110,7 +110,7 @@ struct TodoRowView: View {
         // Drag affordance, drawn in the row's left padding so it takes no
         // layout space. The whole row is draggable (List .onMove); the grip
         // just makes that discoverable. Its tooltip is the only place the
-        // hint appears, so it never mixes with the title's full-title tooltip.
+        // hint appears, so it never mixes with the title's tooltip.
         .overlay(alignment: .leading) {
             Image(systemName: "line.3.horizontal")
                 .font(.system(size: 8, weight: .semibold))
@@ -187,7 +187,7 @@ struct TodoRowView: View {
             Text(item.title)
                 .lineLimit(1)
                 .truncationMode(.tail)
-                .help(item.title)
+                .help(item.lifecycleSummary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
                 .onTapGesture(count: 2, perform: onBeginTitleEdit)

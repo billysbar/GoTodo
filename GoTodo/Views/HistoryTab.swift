@@ -180,7 +180,7 @@ struct HistoryRowView: View {
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .help(lifecycle)
+            .help(item.lifecycleSummary)
 
             if !item.isActive {
                 Button(action: onRestore) {
@@ -250,15 +250,6 @@ struct HistoryRowView: View {
         if item.isDeleted { return "Deleted \(time)" }
         if item.isCompleted { return "Done \(time)" }
         return "Added \(time)"
-    }
-
-    /// Full title and lifecycle, shown on hover.
-    private var lifecycle: String {
-        func stamp(_ date: Date) -> String { date.formatted(date: .abbreviated, time: .shortened) }
-        var parts = [item.title, "Added \(stamp(item.createdAt))"]
-        if let done = item.completedAt { parts.append("Done \(stamp(done))") }
-        if let deleted = item.deletedAt { parts.append("Deleted \(stamp(deleted))") }
-        return parts.joined(separator: "\n")
     }
 }
 

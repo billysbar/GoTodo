@@ -6,7 +6,7 @@ GoTodo is a native SwiftUI app. It was built as a stable, minimal alternative to
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/todo.png" width="300" alt="Todo tab: open tasks with note previews; hovering a truncated title shows it in full"><br><b>Todo</b> · full title on hover</td>
+    <td align="center"><img src="docs/screenshots/todo.png" width="300" alt="Todo tab: open tasks with note previews; hovering a truncated title shows it in full"><br><b>Todo</b> · full title and added date on hover</td>
     <td align="center"><img src="docs/screenshots/todo-reorder.png" width="300" alt="Todo tab: hover grip with the hint Drag to reorder, double-click a title to rename"><br><b>Todo</b> · drag to reorder</td>
   </tr>
   <tr>
@@ -17,7 +17,7 @@ GoTodo is a native SwiftUI app. It was built as a stable, minimal alternative to
 
 ## Features
 
-- **Todo:** add a task with Enter or **+**. Tick it off, double-click to rename, and drag any row to reorder (the ≡ grip that appears at the left of a row on hover is the hint).
+- **Todo:** add a task with Enter or **+**. Tick it off, double-click to rename, and drag any row to reorder (the ≡ grip that appears at the left of a row on hover is the hint). Hover a title to see it in full, with when it was added.
 - **Notes:** add a free-form note to any task with 💬. The first line shows under the title. In the editor, ⌘↩ saves and Esc cancels.
 - **History:** search finished and deleted tasks (titles and notes), filter by All / Done / Deleted, grouped by day. Hover a row to see when it was added, completed and deleted. ↶ moves a task back to Todo.
 - **Safe deletes:** deleting or clearing moves tasks to History → Deleted. For a few seconds afterwards, the bottom bar offers **Undo** (also ⌘Z).
