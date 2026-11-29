@@ -19,6 +19,14 @@ struct TodoItem: Identifiable, Codable, Equatable, Sendable {
     var isActive: Bool { !isCompleted && !isDeleted }
     /// Most recent lifecycle event, used to order and group History.
     var lastEventAt: Date { deletedAt ?? completedAt ?? createdAt }
+    /// Full title and lifecycle, one per line; the row tooltip.
+    var lifecycleSummary: String {
+        func stamp(_ date: Date) -> String { date.formatted(date: .abbreviated, time: .shortened) }
+        var parts = [title, "Added \(stamp(createdAt))"]
+        if let completedAt { parts.append("Done \(stamp(completedAt))") }
+        if let deletedAt { parts.append("Deleted \(stamp(deletedAt))") }
+        return parts.joined(separator: "\n")
+    }
 
     init(
         id: UUID = UUID(),
