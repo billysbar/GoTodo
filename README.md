@@ -104,3 +104,21 @@ You can share the built `.app` (zipped or in a `.dmg`), but builds from this rep
 - or have each person allow it once, via System Settings → Privacy & Security → **Open Anyway**.
 
 GoTodo has no auto-update. Each person's task list is private to their own Mac.
+
+## License
+
+[MIT](LICENSE) © 2026 Alan Dodson.
+
+---
+
+<h3 align="center">More apps by the same developer</h3>
+
+<div align="center">
+
+| App | What it is |
+| :-- | :-- |
+| ✅ **GoTodo** *(this app)* | A fast to-do list in the macOS menu bar · open source |
+| 🔔 [**GoMeet**](https://github.com/billysbar/GoMeet) | Today's meetings in the menu bar, with alerts before each one · open source |
+| 🚦 [**GoNoGo**](https://usegonogo.com/) | [usegonogo.com](https://usegonogo.com/) · closed source |
+
+</div>
