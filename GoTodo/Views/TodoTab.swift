@@ -10,6 +10,20 @@ struct TodoTab: View {
     /// Saves and closes an open rename (owned by the popover).
     let onFinishTitleEdit: () -> Void
 
+    /// Saves the open note draft when it belongs to `id`, before the editor
+    /// goes away (completing or deleting the task).
+    private func saveOpenNote(of id: UUID) {
+        guard case .note(id) = editing else { return }
+        store.setNote(id, to: noteDraft)
+    }
+
+    /// Saves an open note draft on any row other than `id`, before another
+    /// editor replaces it, so typed text is never silently dropped.
+    private func saveOpenNote(exceptFor id: UUID) {
+        guard case .note(let openID) = editing, openID != id else { return }
+        store.setNote(openID, to: noteDraft)
+    }
+
     private var canAdd: Bool {
         !newTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
@@ -34,11 +48,13 @@ struct TodoTab: View {
                             noteDraft: $noteDraft,
                             onToggle: {
                                 onFinishTitleEdit()  // keep a rename in progress
+                                saveOpenNote(of: item.id)
                                 if editing?.itemID == item.id { editing = nil }
                                 store.toggle(item.id)
                             },
                             onBeginTitleEdit: {
                                 onFinishTitleEdit()  // save any rename open on another row
+                                saveOpenNote(exceptFor: item.id)
                                 titleDraft = item.title
                                 editing = .title(item.id)
                             },
@@ -49,6 +65,7 @@ struct TodoTab: View {
                             },
                             onBeginNoteEdit: {
                                 onFinishTitleEdit()  // keep a rename in progress
+                                saveOpenNote(exceptFor: item.id)
                                 noteDraft = item.note
                                 editing = .note(item.id)
                             },
@@ -58,6 +75,7 @@ struct TodoTab: View {
                             },
                             onCancelEdit: { if editing?.itemID == item.id { editing = nil } },
                             onDelete: {
+                                saveOpenNote(of: item.id)
                                 if editing?.itemID == item.id { editing = nil }
                                 store.delete(item.id)
                             },
