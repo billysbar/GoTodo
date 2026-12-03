@@ -101,7 +101,7 @@ final class TodoStore {
         case .quarantined(let url):
             items = []
             notice = .quarantined(fileName: url.lastPathComponent)
-            logger.error("Quarantined corrupt task file to \(url.path, privacy: .public)")
+            logger.error("Quarantined corrupt task file to \(url.lastPathComponent, privacy: .public)")
         case .unreadable(let reason):
             items = []
             savingEnabled = false

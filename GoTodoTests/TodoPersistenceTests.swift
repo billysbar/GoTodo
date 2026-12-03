@@ -41,6 +41,25 @@ struct TodoPersistenceTests {
         #expect(loaded.map(\.note) == ["", "a\nb"])
     }
 
+    @Test func quarantineKeepsSourceFileNameAndSurvivesSameSecondCollision() throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let debug = TodoPersistence(fileURL: directory.appending(path: "todos-debug.json"))
+        let now = Date(timeIntervalSince1970: 42)
+
+        try Data("{ one".utf8).write(to: debug.fileURL)
+        let first = debug.load(now: now)
+        #expect(first == .quarantined(directory.appending(path: "todos-debug.corrupt-42.json")))
+
+        try Data("{ two".utf8).write(to: debug.fileURL)
+        guard case .quarantined(let second) = debug.load(now: now) else {
+            Issue.record("a same-second collision must still quarantine, not become unreadable")
+            return
+        }
+        #expect(second.lastPathComponent != "todos-debug.corrupt-42.json")
+        #expect(second.lastPathComponent.hasPrefix("todos-debug.corrupt-42-"))
+        #expect(try Data(contentsOf: second) == Data("{ two".utf8))
+    }
+
     @Test func corruptFileIsQuarantined() throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try Data("{ not json".utf8).write(to: persistence.fileURL)

@@ -48,8 +48,16 @@ struct TodoPersistence: Sendable {
             return .loaded(try Self.decoder.decode([TodoItem].self, from: data))
         } catch {
             let stamp = Int(now.timeIntervalSince1970)
-            let destination = fileURL.deletingLastPathComponent()
-                .appending(path: "todos.corrupt-\(stamp).json", directoryHint: .notDirectory)
+            let directory = fileURL.deletingLastPathComponent()
+            // Named after the file it came from (todos-debug.json must not
+            // look like the real list), with a suffix if two land in the
+            // same second.
+            let base = "\(fileURL.deletingPathExtension().lastPathComponent).corrupt-\(stamp)"
+            var destination = directory.appending(path: "\(base).json", directoryHint: .notDirectory)
+            if FileManager.default.fileExists(atPath: destination.path) {
+                destination = directory.appending(
+                    path: "\(base)-\(UUID().uuidString.prefix(8)).json", directoryHint: .notDirectory)
+            }
             do {
                 try FileManager.default.moveItem(at: fileURL, to: destination)
                 return .quarantined(destination)
