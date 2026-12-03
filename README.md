@@ -29,7 +29,18 @@ GoTodo is a native SwiftUI app. It was built as a stable, minimal alternative to
 - macOS 15 or later
 - To build it: Xcode (tested with 27.1) and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
 
-## Install or update
+## Install without Xcode
+
+Download `GoTodo-<version>.zip` from the [latest release](https://github.com/billysbar/GoTodo/releases/latest), and check it against the `.sha256` file if you like (`shasum -a 256 -c GoTodo-<version>.zip.sha256`). Safari unzips downloads automatically and moves the zip to the Trash, so the check needs the zip: restore it from the Trash, or turn off Safari → Settings → General → "Open 'safe' files after downloading" before downloading. Unzip it and drag **GoTodo** into `/Applications`.
+
+GoTodo isn't signed with a paid Apple Developer ID, so macOS blocks it the first time. Either:
+
+- Open it once (double-click, or right-click → Open). When macOS refuses, go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**; or
+- run `xattr -dr com.apple.quarantine /Applications/GoTodo.app` in Terminal, then open it.
+
+Because the signature is ad-hoc, it changes with each version. After an update you may need to switch **Launch at login** off and on. The app has no network access, and the source here is what's built. GoTodo has no auto-update; to update, download the new release and replace the app. Prefer to build it yourself? Use the section below.
+
+## Install or update (from source)
 
 ```sh
 scripts/install.sh            # test, build Release, install to /Applications, launch
@@ -41,6 +52,10 @@ Re-run the script to update. It quits the running copy and replaces `/Applicatio
 **Launch at login:** turn it on in GoTodo → Settings, from the `/Applications` copy. Don't turn it on from a development build in `build/`; that registers a path that changes on every rebuild.
 
 If `xcodebuild` fails with *"A required plugin failed to load"*, run `sudo xcodebuild -runFirstLaunch` once in Terminal.
+
+## Releasing
+
+`scripts/release.sh` builds the universal, ad-hoc signed `dist/GoTodo-<version>.zip` and its SHA-256. It needs a clean tree and HEAD tagged `v<MARKETING_VERSION>`. It prints the `gh release create` command (as a draft) to publish it.
 
 ## Development
 
@@ -61,6 +76,7 @@ GoTodo/
   Views/                 popover, Todo / History / Settings tabs, Theme
 GoTodoTests/             Swift Testing; compiles Model/ directly, no app host
 scripts/install.sh       build + install
+scripts/release.sh       universal ad-hoc signed zip + SHA-256 in dist/
 scripts/make-icon.swift  draws the app icon (original artwork, no SF Symbols)
 ```
 
@@ -96,14 +112,6 @@ open /Applications/GoTodo.app
 ```
 
 GoTodo starts with an empty list when the file is missing. If `open` fails with error -600, GoTodo was still quitting; wait a second and run it again. To keep a copy, move the file somewhere else instead of deleting it.
-
-## Sharing with others
-
-You can share the built `.app` (zipped or in a `.dmg`), but builds from this repo are ad-hoc signed. On another Mac, a downloaded copy is blocked by Gatekeeper unless it's signed with a **Developer ID** and **notarised** by Apple, which needs an Apple Developer Program membership. Without that, either:
-- have teammates build it themselves with `scripts/install.sh`. Builds made on their own Mac aren't blocked.
-- or have each person allow it once, via System Settings → Privacy & Security → **Open Anyway**.
-
-GoTodo has no auto-update. Each person's task list is private to their own Mac.
 
 ## License
 

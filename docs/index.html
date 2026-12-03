@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoTodo – a small to-do list for the macOS menu bar</title>
+<meta name="description" content="GoTodo is a small, fast to-do list that lives in the macOS menu bar. Click the icon, type a task, press Enter. Notes, searchable history, safe deletes with undo. No account, nothing leaves your Mac.">
+<link rel="canonical" href="https://billysbar.github.io/GoTodo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GoTodo – a to-do list in your menu bar">
+<meta property="og:description" content="Type a task, press Enter. Notes, history, undo. Local only, free and open source.">
+<meta property="og:url" content="https://billysbar.github.io/GoTodo/">
+<meta property="og:image" content="https://billysbar.github.io/GoTodo/screenshots/todo.png">
+<meta name="twitter:card" content="summary">
+<style>
+  :root { color-scheme: light dark; --accent: #2f6fdd; --fg: #1d1d1f; --muted: #6e6e73; --bg: #fff; --card: #f5f5f7; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #6ea3ff; --fg: #f5f5f7; --muted: #a1a1a6; --bg: #161618; --card: #232326; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; }
+  h2 { font-size: 26px; margin: 56px 0 12px; }
+  p.lead { font-size: 21px; color: var(--muted); margin: 0 0 28px; }
+  a { color: var(--accent); }
+  .button { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 10px; }
+  @media (prefers-color-scheme: dark) { .button { color: #0b1a33; } }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 32px; align-items: start; }
+  figure { margin: 0; background: var(--card); border-radius: 14px; padding: 14px; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  ul { padding-left: 22px; } li { margin: 6px 0; }
+  code { background: var(--card); padding: 2px 6px; border-radius: 5px; font-size: 14px; }
+  pre { background: var(--card); padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 14px; }
+  pre code { padding: 0; }
+  footer { color: var(--muted); font-size: 14px; margin-top: 64px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GoTodo</h1>
+  <p class="lead">A small, fast to-do list that lives in the <strong>macOS menu bar</strong>. Click the icon, type a task, press Enter. No Dock icon, no window to manage.</p>
+  <a class="button" href="https://github.com/billysbar/GoTodo/releases/latest">Download for macOS</a>
+  <div class="meta">Free and open source (MIT) · macOS 15 or later · Apple silicon and Intel</div>
+
+  <div class="shots">
+    <figure><img src="screenshots/todo.png" alt="Todo tab: open tasks with note previews; hovering a truncated title shows it in full" width="610" height="786"><figcaption>Todo. Hover a title to see it in full, with when it was added.</figcaption></figure>
+    <figure><img src="screenshots/history.png" alt="History tab: search, All, Done and Deleted filter, grouped by day" width="610" height="980"><figcaption>History. Search finished and deleted tasks.</figcaption></figure>
+    <figure><img src="screenshots/settings.png" alt="Settings tab: statistics, clear actions, launch at login" width="610" height="1058"><figcaption>Settings. Statistics, clear actions and launch at login.</figcaption></figure>
+  </div>
+
+  <h2>Why GoTodo</h2>
+  <ul>
+    <li><strong>Quick.</strong> Add a task with Enter, tick it off, double-click to rename, and drag a row to reorder.</li>
+    <li><strong>Notes.</strong> Add a free-form note to any task. ⌘↩ saves it and Esc cancels.</li>
+    <li><strong>Safe deletes.</strong> Deleting or clearing moves tasks to History → Deleted, and the bottom bar offers Undo (also ⌘Z) for a few seconds. Only <em>Erase</em> and <em>Empty Deleted</em> remove data permanently.</li>
+    <li><strong>History.</strong> Search titles and notes, filter by All, Done or Deleted, and see when each task was added, done or deleted.</li>
+    <li><strong>Private.</strong> Tasks are stored in a local file. GoTodo has no account, no analytics and no network access.</li>
+  </ul>
+
+  <h2>Install</h2>
+  <p>Download the zip from the <a href="https://github.com/billysbar/GoTodo/releases/latest">latest release</a>, unzip it and drag <strong>GoTodo</strong> to <code>/Applications</code>.</p>
+  <p>GoTodo isn't signed with a paid Apple Developer ID, so macOS blocks it the first time. Either open it, then go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>, or run:</p>
+  <pre><code>xattr -dr com.apple.quarantine /Applications/GoTodo.app</code></pre>
+  <p>The signature changes with each version, so after an update you may need to switch <strong>Launch at login</strong> off and on. You can check the download against the <code>.sha256</code> file on the release page (Safari unzips downloads and trashes the zip, so restore it from the Trash first, or turn off <em>Open &ldquo;safe&rdquo; files after downloading</em> in Safari&rsquo;s General settings), or <a href="https://github.com/billysbar/GoTodo#install-or-update-from-source">build it yourself</a> from the source.</p>
+
+  <h2>Privacy</h2>
+  <p>Everything stays on your Mac, in <code>~/Library/Application Support/GoTodo/</code>. Deleted tasks stay in that file until you erase them, so don't keep secrets in tasks or notes. The code is open, so you can check this.</p>
+
+  <p>More apps by the same developer: <a href="https://github.com/billysbar/GoMeet">GoMeet</a>, today's meetings in the menu bar.</p>
+
+  <footer>
+    <a href="https://github.com/billysbar/GoTodo">Source on GitHub</a> · <a href="https://github.com/billysbar/GoTodo/issues">Report a problem</a> · MIT licence © 2026 Alan Dodson
+  </footer>
+</main>
+</body>
+</html>

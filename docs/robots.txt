@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://billysbar.github.io/GoTodo/sitemap.xml
