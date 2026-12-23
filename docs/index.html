@@ -59,10 +59,16 @@
   </ul>
 
   <h2>Install</h2>
+  <p>With <a href="https://brew.sh">Homebrew</a>:</p>
+  <pre><code>brew install --cask billysbar/tap/gotodo</code></pre>
+  <p>Then open GoTodo from <code>/Applications</code>. GoTodo isn't signed with a paid Apple Developer ID, so macOS would normally block it; the cask checks the download and clears the quarantine flag from GoTodo.app for you. If you already installed GoTodo another way, quit it and move it to the Trash first. Your list isn't affected.</p>
+  <p>To update, run <code>brew update</code> and then <code>brew upgrade --cask gotodo</code>. To uninstall, switch off <strong>Launch at login</strong>, then run <code>brew uninstall --cask gotodo</code>. That keeps your list; add <code>--zap</code> to move the list and history to the Trash too.</p>
+
+  <h3>Install manually</h3>
   <p>Download the zip from the <a href="https://github.com/billysbar/GoTodo/releases/latest">latest release</a>, unzip it and drag <strong>GoTodo</strong> to <code>/Applications</code>.</p>
-  <p>GoTodo isn't signed with a paid Apple Developer ID, so macOS blocks it the first time. Either open it, then go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>, or run:</p>
+  <p>macOS blocks the app the first time, because it isn't signed with a paid Apple Developer ID. Either open it, then go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>, or run:</p>
   <pre><code>xattr -dr com.apple.quarantine /Applications/GoTodo.app</code></pre>
-  <p>The signature changes with each version, so after an update you may need to switch <strong>Launch at login</strong> off and on. You can check the download against the <code>.sha256</code> file on the release page (Safari unzips downloads and trashes the zip, so restore it from the Trash first, or turn off <em>Open &ldquo;safe&rdquo; files after downloading</em> in Safari&rsquo;s General settings), or <a href="https://github.com/billysbar/GoTodo#install-or-update-from-source">build it yourself</a> from the source.</p>
+  <p>The signature changes with each version, so after an update (Homebrew or manual) you may need to switch <strong>Launch at login</strong> off and on. You can check the download against the <code>.sha256</code> file on the release page (Safari unzips downloads and trashes the zip, so restore it from the Trash first, or turn off <em>Open &ldquo;safe&rdquo; files after downloading</em> in Safari&rsquo;s General settings), or <a href="https://github.com/billysbar/GoTodo#install-or-update-from-source">build it yourself</a> from the source.</p>
 
   <h2>Privacy</h2>
   <p>Everything stays on your Mac, in <code>~/Library/Application Support/GoTodo/</code>. Deleted tasks stay in that file until you erase them, so don't keep secrets in tasks or notes. The code is open, so you can check this.</p>
@@ -70,6 +76,7 @@
   <h2>More apps by the same developer</h2>
   <ul>
     <li><a href="https://github.com/billysbar/GoMeet"><strong>GoMeet</strong></a>: today's meetings in the menu bar, with alerts before each one. Open source.</li>
+    <li><a href="https://github.com/billysbar/GoPhotoSort"><strong>GoPhotoSort</strong></a>: a command-line tool that sorts photos and videos into folders by location and date. Open source.</li>
     <li><a href="https://usegonogo.com/"><strong>GoNoGo</strong></a>: a free Chrome and Edge extension that flags hotel listings that allow pets, so you can avoid them. Closed source.</li>
   </ul>
 

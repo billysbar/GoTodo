@@ -29,7 +29,35 @@ GoTodo is a native SwiftUI app. It was built as a stable, minimal alternative to
 - macOS 15 or later
 - To build it: Xcode (tested with 27.1) and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
 
-## Install without Xcode
+## Install
+
+### With Homebrew
+
+```sh
+brew install --cask billysbar/tap/gotodo
+```
+
+Then open GoTodo from `/Applications`. GoTodo isn't signed with a paid Apple Developer ID, so macOS would normally block it. The [cask](https://github.com/billysbar/homebrew-tap/blob/main/Casks/gotodo.rb) checks the download's SHA-256, then clears the quarantine flag from GoTodo.app (and nothing else) so that it opens.
+
+**Already installed GoTodo another way?** Homebrew won't replace that copy. Quit GoTodo, move `/Applications/GoTodo.app` to the Trash, then install. Your list is stored separately and isn't affected.
+
+**Update:**
+
+```sh
+brew update
+brew upgrade --cask gotodo
+```
+
+After an update you may need to switch **Launch at login** off and on in GoTodo → Settings, because the app's signature changes with each version.
+
+**Uninstall:** switch off **Launch at login** first, then:
+
+```sh
+brew uninstall --cask gotodo         # quits and removes the app, keeps your list
+brew uninstall --zap --cask gotodo   # also moves your list and history to the Trash
+```
+
+### Manually
 
 Download `GoTodo-<version>.zip` from the [latest release](https://github.com/billysbar/GoTodo/releases/latest), and check it against the `.sha256` file if you like (`shasum -a 256 -c GoTodo-<version>.zip.sha256`). Safari unzips downloads automatically and moves the zip to the Trash, so the check needs the zip: restore it from the Trash, or turn off Safari → Settings → General → "Open 'safe' files after downloading" before downloading. Unzip it and drag **GoTodo** into `/Applications`.
 
@@ -38,7 +66,7 @@ GoTodo isn't signed with a paid Apple Developer ID, so macOS blocks it the first
 - Open it once (double-click, or right-click → Open). When macOS refuses, go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**; or
 - run `xattr -dr com.apple.quarantine /Applications/GoTodo.app` in Terminal, then open it.
 
-Because the signature is ad-hoc, it changes with each version. After an update you may need to switch **Launch at login** off and on. The app has no network access, and the source here is what's built. GoTodo has no auto-update; to update, download the new release and replace the app. Prefer to build it yourself? Use the section below.
+Because the signature is ad-hoc, it changes with each version. After an update you may need to switch **Launch at login** off and on. The app has no network access, and the source here is what's built. GoTodo doesn't update itself; to update a manual install, quit GoTodo, download the new release and replace the app. To uninstall, switch off **Launch at login**, quit GoTodo and move it to the Trash; your list stays in `~/Library/Application Support/GoTodo` until you delete that folder. Prefer to build it yourself? Use the section below.
 
 ## Install or update (from source)
 
@@ -47,7 +75,7 @@ scripts/install.sh            # test, build Release, install to /Applications, l
 scripts/install.sh --skip-tests
 ```
 
-Re-run the script to update. It quits the running copy and replaces `/Applications/GoTodo.app` safely: it stages the new copy and only swaps once it has verified it. It refuses to touch anything at that path that isn't GoTodo.
+Use this or Homebrew, not both: they install to the same place. Re-run the script to update. It quits the running copy and replaces `/Applications/GoTodo.app` safely: it stages the new copy and only swaps once it has verified it. It refuses to touch anything at that path that isn't GoTodo.
 
 **Launch at login:** turn it on in GoTodo → Settings, from the `/Applications` copy. Don't turn it on from a development build in `build/`; that registers a path that changes on every rebuild.
 
@@ -55,7 +83,7 @@ If `xcodebuild` fails with *"A required plugin failed to load"*, run `sudo xcode
 
 ## Releasing
 
-`scripts/release.sh` builds the universal, ad-hoc signed `dist/GoTodo-<version>.zip` and its SHA-256. It needs a clean tree and HEAD tagged `v<MARKETING_VERSION>`. It prints the `gh release create` command (as a draft) to publish it.
+`scripts/release.sh` builds the universal, ad-hoc signed `dist/GoTodo-<version>.zip` and its SHA-256, and writes the matching Homebrew cask to `dist/gotodo.rb`. It needs a clean tree and HEAD tagged `v<MARKETING_VERSION>`. It publishes nothing: it prints the `gh release create` command (as a draft), then the steps to copy the cask to [billysbar/homebrew-tap](https://github.com/billysbar/homebrew-tap) once the release is published.
 
 ## Development
 
@@ -76,7 +104,7 @@ GoTodo/
   Views/                 popover, Todo / History / Settings tabs, Theme
 GoTodoTests/             Swift Testing; compiles Model/ directly, no app host
 scripts/install.sh       build + install
-scripts/release.sh       universal ad-hoc signed zip + SHA-256 in dist/
+scripts/release.sh       universal ad-hoc signed zip, SHA-256 and Homebrew cask in dist/
 scripts/make-icon.swift  draws the app icon (original artwork, no SF Symbols)
 ```
 
@@ -127,6 +155,7 @@ GoTodo starts with an empty list when the file is missing. If `open` fails with 
 | :-- | :-- |
 | ✅ **GoTodo** *(this app)* | A fast to-do list in the macOS menu bar · open source |
 | 🔔 [**GoMeet**](https://github.com/billysbar/GoMeet) | Today's meetings in the menu bar, with alerts before each one · open source |
+| 📸 [**GoPhotoSort**](https://github.com/billysbar/GoPhotoSort) | A command-line tool that sorts photos and videos into folders by location and date · open source |
 | 🚦 [**GoNoGo**](https://usegonogo.com/) | A free Chrome and Edge extension that flags hotel listings that allow pets · closed source |
 
 </div>
