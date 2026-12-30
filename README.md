@@ -156,6 +156,7 @@ GoTodo starts with an empty list when the file is missing. If `open` fails with 
 | ✅ **GoTodo** *(this app)* | A fast to-do list in the macOS menu bar · open source |
 | 🔔 [**GoMeet**](https://github.com/billysbar/GoMeet) | Today's meetings in the menu bar, with alerts before each one · open source |
 | 📸 [**GoPhotoSort**](https://github.com/billysbar/GoPhotoSort) | A command-line tool that sorts photos and videos into folders by location and date · open source |
+| 🔖 [**GoLLuM**](https://github.com/billysbar/GoLLuM) | A terminal tool that shows which Claude Code and Copilot CLI sessions need you, and where you were in each · open source |
 | 🚦 [**GoNoGo**](https://usegonogo.com/) | A free Chrome and Edge extension that flags hotel listings that allow pets · closed source |
 
 </div>
