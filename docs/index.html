@@ -22,8 +22,6 @@
   h2 { font-size: 26px; margin: 56px 0 12px; }
   p.lead { font-size: 21px; color: var(--muted); margin: 0 0 28px; }
   a { color: var(--accent); }
-  .button { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 10px; }
-  @media (prefers-color-scheme: dark) { .button { color: #0b1a33; } }
   .meta { color: var(--muted); font-size: 14px; margin-top: 10px; }
   .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 32px; align-items: start; }
   figure { margin: 0; background: var(--card); border-radius: 14px; padding: 14px; }
@@ -34,13 +32,20 @@
   pre { background: var(--card); padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 14px; }
   pre code { padding: 0; }
   footer { color: var(--muted); font-size: 14px; margin-top: 64px; }
+  .get { margin-top: 28px; }
+  .get pre { margin: 0 0 12px; font-size: 16px; }
+  .get a { font-weight: 600; }
+  @media (max-width: 480px) { .get code { font-size: 12px; } }
 </style>
 </head>
 <body>
 <main>
   <h1>GoTodo</h1>
   <p class="lead">A small, fast to-do list that lives in the <strong>macOS menu bar</strong>. Click the icon, type a task, press Enter. No Dock icon, no window to manage.</p>
-  <a class="button" href="https://github.com/billysbar/GoTodo/releases/latest">Download for macOS</a>
+  <div class="get">
+    <pre><code>brew install --cask billysbar/tap/gotodo</code></pre>
+    <a href="#manual">Or download it without Homebrew</a>
+  </div>
   <div class="meta">Free and open source (MIT) · macOS 15 or later · Apple silicon and Intel</div>
 
   <div class="shots">
@@ -64,7 +69,7 @@
   <p>Then open GoTodo from <code>/Applications</code>. GoTodo isn't signed with a paid Apple Developer ID, so macOS would normally block it; the cask checks the download and clears the quarantine flag from GoTodo.app for you. If you already installed GoTodo another way, quit it and move it to the Trash first. Your list isn't affected.</p>
   <p>To update, run <code>brew update</code> and then <code>brew upgrade --cask gotodo</code>. To uninstall, switch off <strong>Launch at login</strong>, then run <code>brew uninstall --cask gotodo</code>. That keeps your list; add <code>--zap</code> to move the list and history to the Trash too.</p>
 
-  <h3>Install manually</h3>
+  <h3 id="manual">Install manually</h3>
   <p>Download the zip from the <a href="https://github.com/billysbar/GoTodo/releases/latest">latest release</a>, unzip it and drag <strong>GoTodo</strong> to <code>/Applications</code>.</p>
   <p>macOS blocks the app the first time, because it isn't signed with a paid Apple Developer ID. Either open it, then go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>, or run:</p>
   <pre><code>xattr -dr com.apple.quarantine /Applications/GoTodo.app</code></pre>
@@ -75,8 +80,8 @@
 
   <h2>More apps by the same developer</h2>
   <ul>
-    <li><a href="https://github.com/billysbar/GoMeet"><strong>GoMeet</strong></a>: today's meetings in the menu bar, with alerts before each one. Open source.</li>
-    <li><a href="https://github.com/billysbar/GoPhotoSort"><strong>GoPhotoSort</strong></a>: a command-line tool that sorts photos and videos into folders by location and date. Open source.</li>
+    <li><a href="https://billysbar.github.io/GoMeet/"><strong>GoMeet</strong></a>: today's meetings in the menu bar, with alerts before each one. Open source.</li>
+    <li><a href="https://billysbar.github.io/GoPhotoSort/"><strong>GoPhotoSort</strong></a>: a command-line tool that sorts photos and videos into folders by location and date. Open source.</li>
     <li><a href="https://billysbar.github.io/GoLLuM/"><strong>GoLLuM</strong></a>: a terminal tool that shows which Claude Code and Copilot CLI sessions need you, and where you were in each. Open source.</li>
     <li><a href="https://usegonogo.com/"><strong>GoNoGo</strong></a>: a free Chrome and Edge extension that flags hotel listings that allow pets, so you can avoid them. Closed source.</li>
   </ul>
